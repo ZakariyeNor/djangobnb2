@@ -35,6 +35,8 @@ export default function RootLayout({
           crossOrigin="anonymous"
           strategy="beforeInteractive" // loads before React renders
         />
+
+        {/* Navbar */}
             <Navbar />
           <div className="pt-[120px]">
             {children}
