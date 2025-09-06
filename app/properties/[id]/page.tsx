@@ -1,0 +1,48 @@
+import React from 'react';
+import Image from 'next/image';
+import ReservationSidebar from '../../components/properties/ReservationSidebar';
+
+
+const PropertyDetailPage = () => {
+  return (
+    
+    <main className='max-w-[1500px] mx-auto px-6 pb-6'>
+    <div className="w-full h-[64vh] mb-4 overflow-hidden rounded-xl relative">
+        <Image
+            fill
+            src='/beach_1.jpg'
+            className='object-cover w-full h-full'
+            alt='Beach House'
+        />
+    </div>
+    <div className="mt-4 grid grid-cols-1 md:grid-cols-5 gap-4">
+        <div className="py-6 pr-6 col-span-3">
+            <h1 className="mb-4 text-4xl">Property Name</h1>
+            <span className="mb-6 block text-lg text-gray-600">
+                4 guests 2 bedrooms-1 bathroom
+            </span>
+            <hr />
+            <div className='py-6 flex items-center space-x-4'>
+                <Image
+                    alt='User Profile image'
+                    width={50} height={50}
+                    className='object-cover rounded-full'
+                    src='/profile_pic_1.jpg'
+                />
+                <p><strong>John Doe</strong> is your host</p>
+            </div>
+            <hr />
+            <p className="mt-6 text-lg">
+                This beachfront villa offers 2 bedrooms, 1 bathroom, and accommodates up to 4 guests.
+                Relax on the private terrace with stunning ocean views, enjoy direct beach access just
+                steps away, and make use of the cozy living space with modern amenities for a comfortable stay.
+            </p>
+        </div>
+
+        <ReservationSidebar />
+    </div>
+    </main>
+  )
+}
+
+export default PropertyDetailPage
