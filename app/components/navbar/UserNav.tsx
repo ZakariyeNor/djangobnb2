@@ -2,11 +2,15 @@
 import React, { useState } from 'react'
 import { FaBars } from 'react-icons/fa'
 import MenuLink from './MenuLink';
-
+import useLoginModal from '@/app/hooks/useLoginModal';
+import useSignupModal from '@/app/hooks/useSignupModal';
+import SignupModal from '../modals/SignupModal';
 
 
 
 const UserNav = () => {
+    const LoginModal = useLoginModal();
+    const signupModal = useSignupModal();
     const [isOpen, setIsOpen] = useState(false);
 
 
@@ -25,15 +29,18 @@ const UserNav = () => {
                 bg-white border rounded-xl shadow-md flex flex-col cursor-pointer'>
                     <MenuLink
                         label='Log in'
-                        onClick={() => console.log("Clicked menu link")}
+                        onClick={() => {
+                            setIsOpen(false);
+                            LoginModal.open();
+                        }}
                     />
                     <MenuLink
                         label='Sign up'
-                        onClick={() => console.log("Clicked menu link")}
-                    />
-                    <MenuLink
-                        label='Log out'
-                        onClick={() => console.log("Clicked menu link")}
+                        onClick={() => {
+                            setIsOpen(false);
+                            signupModal.open();
+
+                        }}
                     />
                 </div>
             ) }
