@@ -3,6 +3,7 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import Navbar from "./components/navbar/Navbar";
 import Script from "next/script";
+import Modal from "./components/modals/Modal";
 
 
 
@@ -23,6 +24,7 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const content = (<p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Iste, quia?</p>)
   return (
     <html lang="en">
       <head>
@@ -41,6 +43,12 @@ export default function RootLayout({
           <div className="pt-[120px]">
             {children}
           </div>
+
+          <Modal
+             label="The title"
+             isOpen={false}
+             content={content}
+          />
         </body>
     </html>
   );
