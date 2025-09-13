@@ -4,14 +4,20 @@ import { FaBars } from 'react-icons/fa'
 import MenuLink from './MenuLink';
 import useLoginModal from '@/app/hooks/useLoginModal';
 import useSignupModal from '@/app/hooks/useSignupModal';
-import SignupModal from '../modals/SignupModal';
+import LogoutButton from '../LogoutButton';
+import { useRouter } from 'next/navigation';
 
 
+interface UserNavProps {
+    userId?: string | null;
+}
 
-const UserNav = () => {
-    const LoginModal = useLoginModal();
+const UserNav: React.FC<UserNavProps> = ({ userId }) => {
+    const loginModal = useLoginModal();
     const signupModal = useSignupModal();
     const [isOpen, setIsOpen] = useState(false);
+
+    const router = useRouter();
 
 
     return (
@@ -27,21 +33,53 @@ const UserNav = () => {
             { isOpen && (
                 <div className='w-[220px] absolute top-[60px] right-0
                 bg-white border rounded-xl shadow-md flex flex-col cursor-pointer'>
-                    <MenuLink
-                        label='Log in'
-                        onClick={() => {
-                            setIsOpen(false);
-                            LoginModal.open();
-                        }}
-                    />
-                    <MenuLink
-                        label='Sign up'
-                        onClick={() => {
-                            setIsOpen(false);
-                            signupModal.open();
+                    { !userId ? (
+                        <>
+                            <MenuLink
+                                label='Log in'
+                                onClick={() => {
+                                setIsOpen(false);
+                                loginModal.open();
+                                }}
+                            />
+                            
+                            <MenuLink
+                                label='Sign up'
+                                onClick={() => {
+                                setIsOpen(false);
+                                signupModal.open();
 
-                        }}
-                    />
+                                }}
+                            />
+                        </>
+                        ) : (
+                            <>  
+                                <MenuLink
+                                label='Inbox'
+                                onClick={() => {
+                                    setIsOpen(false);
+                                    router.push('/inbox')
+                                }}
+                                />
+                                <MenuLink
+                                label='My properties'
+                                onClick={() => {
+                                    setIsOpen(false);
+                                    router.push('/myproperties')
+                                }}
+                                />
+                                <MenuLink
+                                label='My reservations'
+                                onClick={() => {
+                                    setIsOpen(false);
+                                    router.push('/myreservations')
+                                }}
+                                />
+                                <LogoutButton />
+                            </>
+                            
+                        )
+                    }
                 </div>
             ) }
         </div>

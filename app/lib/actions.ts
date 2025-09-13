@@ -1,0 +1,48 @@
+'use server';
+
+import { cookies } from "next/headers";
+
+export async function handleLogin(userId: string, accessToken: string, refreshToken: string) {
+    // Set cookies
+    cookies().set('session_userid', userId, {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === 'production',
+        maxAge: 60 * 60 * 24 * 7, // 1 week
+        path: '/'   // Accessible throughout the site
+    });
+
+    // Access Token
+    cookies().set('session_access_token', accessToken, {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === 'production',
+        maxAge: 60 * 60, // 1 hour
+        path: '/'   // Accessible throughout the site
+    });
+
+    // Refresh Token)
+    cookies().set('session_refresh_token', refreshToken, {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === 'production',
+        maxAge: 60 * 60 * 24 * 7, // 1 week
+    });
+}
+
+export async function resetAuthCookies() {
+    // Remove cookies
+    cookies().set('session_userid', '');
+    cookies().set('session_access_token', '');
+    cookies().set('session_refresh_token', '');
+}
+
+// Get data from cookies
+export async function getUserId() {
+    const userId = cookies().get('session_userid')?.value;
+    return userId ? userId : null;
+}
+
+// 
+export async function getAccessToken() {
+    let accessToken = cookies().get('session_access_token')?.value;
+
+    return accessToken ? accessToken : null;
+}

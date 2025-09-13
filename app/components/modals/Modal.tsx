@@ -7,6 +7,7 @@ interface ModalProps {
     content: React.ReactElement
     isOpen: boolean
     close: () => void
+    title?: string
 }
 
 const Modal: React.FC<ModalProps> = ({ label, content, isOpen, close }) => {

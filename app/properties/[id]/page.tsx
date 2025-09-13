@@ -1,9 +1,19 @@
-import React from 'react';
+import React, { useState } from 'react';
 import Image from 'next/image';
 import ReservationSidebar from '../../components/properties/ReservationSidebar';
+import Link from 'next/link';
+import apiService from '@/app/services/apiService';
+import { publicGet } from '@/app/services/apiService';
 
+import { getUserId } from '@/app/lib/actions';
 
-const PropertyDetailPage = () => {
+const PropertyDetailPage = async ({params}: { params: {id: string }}) => {
+
+    const userId = await getUserId();
+    console.log('userId:', userId)
+
+    const property = await publicGet(`/api/properties/${params.id}`);
+    /* console.log("DEBUG property:", property); */
   return (
     
     <main className='max-w-[1500px] mx-auto px-6 pb-6'>
@@ -17,29 +27,35 @@ const PropertyDetailPage = () => {
     </div>
     <div className="mt-4 grid grid-cols-1 md:grid-cols-5 gap-4">
         <div className="py-6 pr-6 col-span-3">
-            <h1 className="mb-4 text-4xl">Property Name</h1>
+            <h1 className="mb-4 text-4xl">{property.title}</h1>
             <span className="mb-6 block text-lg text-gray-600">
-                4 guests 2 bedrooms-1 bathroom
+                {property.guests} guests {property.bedrooms} bedrooms {property.bathrooms} bathroom
             </span>
             <hr />
-            <div className='py-6 flex items-center space-x-4'>
-                <Image
-                    alt='User Profile image'
-                    width={50} height={50}
-                    className='object-cover rounded-full'
-                    src='/profile_pic_1.jpg'
-                />
-                <p><strong>John Doe</strong> is your host</p>
-            </div>
+            <Link
+                href={`/landlords/${property.landlord.id}`}
+                className='py-6 flex items-center space-x-4'
+            >
+                {property.landlord.avatar_url && (
+                    <Image
+                        src={property.landlord.avatar_url}
+                        width={50} height={50}
+                        className='object-cover rounded-full'
+                        alt='User Profile image'
+                    />
+                )}
+                <p><strong className='capitalize'>{property.landlord.name}</strong> is your host</p>
+            </Link>
             <hr />
             <p className="mt-6 text-lg">
-                This beachfront villa offers 2 bedrooms, 1 bathroom, and accommodates up to 4 guests.
-                Relax on the private terrace with stunning ocean views, enjoy direct beach access just
-                steps away, and make use of the cozy living space with modern amenities for a comfortable stay.
+                {property.description}
             </p>
         </div>
 
-        <ReservationSidebar />
+        <ReservationSidebar
+            property={property}
+            userId={userId}
+        />
     </div>
     </main>
   )
